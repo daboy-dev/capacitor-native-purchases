@@ -142,6 +142,10 @@ public class NativePurchasesPlugin: CAPPlugin, CAPBridgedPlugin {
                 if let token = appAccountToken, !token.isEmpty, let uuid = UUID(uuidString: token) {
                     purchaseOptions.insert(.appAccountToken(uuid))
                 }
+                // oposita.io (apps/mobile/scripts/patch-plugins.mjs): la prueba gratis que decide la API
+                if let introJWS = call.getString("introductoryOfferEligibilityJWS"), !introJWS.isEmpty {
+                    purchaseOptions.insert(.introductoryOfferEligibility(compactJWS: introJWS))
+                }
                 switch self.billingPlanPurchaseOption(from: billingPlanType) {
                 case .none:
                     break
